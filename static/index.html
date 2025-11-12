@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Tracker Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>WhatsApp Tracker</h1>
+                <div class="status-indicator">
+                    <span class="status-dot" id="connectionStatus"></span>
+                    <span id="statusText">Disconnected</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h2>Session</h2>
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="loginSession()">Login</button>
+                        <button class="btn btn-secondary" onclick="checkSession()">Check Status</button>
+                    </div>
+                    <div class="session-controls">
+                        <input type="text" id="sessionName" placeholder="Session name" class="input">
+                        <button class="btn btn-small" onclick="saveSession()">Save</button>
+                        <button class="btn btn-small" onclick="loadSession()">Load</button>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h2>Statistics</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalContacts">0</div>
+                            <div class="stat-label">Total Contacts</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="trackedContacts">0</div>
+                            <div class="stat-label">Tracked</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalMessages">0</div>
+                            <div class="stat-label">Messages</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h2>Tracked Contacts</h2>
+                    <div id="trackedContactsList" class="contact-list">
+                        <p class="empty-state">No contacts tracked yet</p>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Panel -->
+            <main class="main-panel">
+                <div class="panel-header">
+                    <h2>Dashboard</h2>
+                    <button class="btn btn-primary" onclick="loadAllChats()">Load Chats</button>
+                </div>
+
+                <!-- Tabs -->
+                <div class="tabs">
+                    <button class="tab active" onclick="switchTab('chats')">Chats</button>
+                    <button class="tab" onclick="switchTab('messages')">Messages</button>
+                    <button class="tab" onclick="switchTab('activity')">Activity</button>
+                </div>
+
+                <!-- Tab Content -->
+                <div id="chatsTab" class="tab-content active">
+                    <div class="search-bar">
+                        <input type="text" id="chatSearch" placeholder="Search contacts..." class="input">
+                    </div>
+                    <div id="chatsList" class="chats-list">
+                        <p class="empty-state">Click "Load Chats" to see your WhatsApp conversations</p>
+                    </div>
+                </div>
+
+                <div id="messagesTab" class="tab-content">
+                    <div class="messages-header">
+                        <input type="text" id="contactNameInput" placeholder="Enter contact name" class="input">
+                        <button class="btn btn-primary" onclick="loadMessages()">Load Messages</button>
+                        <button class="btn btn-secondary" onclick="exportChat()">Export</button>
+                    </div>
+                    <div id="messagesList" class="messages-list">
+                        <p class="empty-state">Enter a contact name and click "Load Messages"</p>
+                    </div>
+                </div>
+
+                <div id="activityTab" class="tab-content">
+                    <div class="activity-header">
+                        <h3>Recent Activity</h3>
+                        <button class="btn btn-small" onclick="refreshActivity()">Refresh</button>
+                    </div>
+                    <div id="activityList" class="activity-list">
+                        <p class="empty-state">No activity logged yet</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
