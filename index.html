@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Usage Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fab fa-whatsapp"></i>
+                <h1>WhatsApp Tracker</h1>
+            </div>
+            <nav>
+                <a href="#dashboard" class="nav-link active">Dashboard</a>
+                <a href="#analytics" class="nav-link">Analytics</a>
+                <a href="#contacts" class="nav-link">Contacts</a>
+                <a href="#settings" class="nav-link">Settings</a>
+            </nav>
+        </header>
+
+        <main>
+            <section id="dashboard" class="section active">
+                <div class="section-header">
+                    <h2>Dashboard Overview</h2>
+                    <button id="startTrackingBtn" class="btn btn-primary">
+                        <i class="fas fa-play"></i> Start Tracking
+                    </button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-messages"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Total Messages</h3>
+                            <p class="stat-value" id="totalMessages">0</p>
+                            <span class="stat-change positive">+12% from last week</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Active Contacts</h3>
+                            <p class="stat-value" id="activeContacts">0</p>
+                            <span class="stat-change positive">+5 new</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Avg Response Time</h3>
+                            <p class="stat-value" id="avgResponseTime">0m</p>
+                            <span class="stat-change negative">+2m slower</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Daily Activity</h3>
+                            <p class="stat-value" id="dailyActivity">0</p>
+                            <span class="stat-change positive">Active today</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-section">
+                    <div class="chart-card">
+                        <h3>Message Activity</h3>
+                        <canvas id="messageChart"></canvas>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>Top Contacts</h3>
+                        <div id="topContactsList" class="contact-list">
+                            <div class="contact-item">
+                                <div class="contact-avatar">JD</div>
+                                <div class="contact-details">
+                                    <h4>John Doe</h4>
+                                    <p>142 messages</p>
+                                </div>
+                                <div class="contact-badge">Active</div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-avatar">JS</div>
+                                <div class="contact-details">
+                                    <h4>Jane Smith</h4>
+                                    <p>98 messages</p>
+                                </div>
+                                <div class="contact-badge">Active</div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-avatar">MJ</div>
+                                <div class="contact-details">
+                                    <h4>Mike Johnson</h4>
+                                    <p>76 messages</p>
+                                </div>
+                                <div class="contact-badge inactive">Inactive</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="analytics" class="section">
+                <div class="section-header">
+                    <h2>Analytics & Reports</h2>
+                    <select id="timeRangeSelect" class="select-input">
+                        <option value="7">Last 7 days</option>
+                        <option value="30">Last 30 days</option>
+                        <option value="90">Last 90 days</option>
+                    </select>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="analytics-card full-width">
+                        <h3>Message Trends</h3>
+                        <canvas id="trendChart"></canvas>
+                    </div>
+
+                    <div class="analytics-card">
+                        <h3>Peak Hours</h3>
+                        <div id="peakHoursChart">
+                            <div class="hour-bar" style="--percentage: 85%">
+                                <span>9 AM - 10 AM</span>
+                                <div class="bar"></div>
+                            </div>
+                            <div class="hour-bar" style="--percentage: 92%">
+                                <span>12 PM - 1 PM</span>
+                                <div class="bar"></div>
+                            </div>
+                            <div class="hour-bar" style="--percentage: 78%">
+                                <span>6 PM - 7 PM</span>
+                                <div class="bar"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card">
+                        <h3>Message Types</h3>
+                        <canvas id="messageTypeChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section id="contacts" class="section">
+                <div class="section-header">
+                    <h2>Contact Management</h2>
+                    <input type="text" id="contactSearch" class="search-input" placeholder="Search contacts...">
+                </div>
+
+                <div class="contacts-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Contact</th>
+                                <th>Messages</th>
+                                <th>Last Active</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="contactsTableBody">
+                            <tr>
+                                <td>
+                                    <div class="table-contact">
+                                        <div class="contact-avatar">JD</div>
+                                        <span>John Doe</span>
+                                    </div>
+                                </td>
+                                <td>142</td>
+                                <td>2 hours ago</td>
+                                <td><span class="status-badge active">Active</span></td>
+                                <td>
+                                    <button class="btn-icon"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-icon"><i class="fas fa-chart-bar"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="settings" class="section">
+                <div class="section-header">
+                    <h2>Settings</h2>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3>Tracking Preferences</h3>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="autoTrack" checked>
+                                <span>Auto-track messages</span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="trackMedia" checked>
+                                <span>Track media files</span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="trackGroups">
+                                <span>Track group messages</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>Notifications</h3>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="enableNotifications" checked>
+                                <span>Enable notifications</span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="dailyReport">
+                                <span>Daily report</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>Data Management</h3>
+                        <button class="btn btn-secondary full-width">Export Data</button>
+                        <button class="btn btn-danger full-width" style="margin-top: 10px;">Clear All Data</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <div id="statusModal" class="modal">
+            <div class="modal-content">
+                <h3>Tracking Status</h3>
+                <div id="statusMessage" class="status-message">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Initializing tracker...</p>
+                </div>
+                <button id="closeModalBtn" class="btn btn-secondary">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
